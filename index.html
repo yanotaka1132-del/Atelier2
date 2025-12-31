@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Befeel | 心満たすカルトナージュの時間</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Maru+Gothic:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Base Settings (Story & Emotion Theme) --- */
+        :root {
+            --bg-color: #f9f8f4; /* 生成り */
+            --text-main: #5a5046; /* 焦げ茶 */
+            --accent-color: #d8c3c3; /* くすみピンク */
+            --sub-color: #aebdb3; /* セージグリーン */
+            --font-serif: 'Shippori Mincho', serif;
+            --font-sans: 'Zen Maru Gothic', sans-serif;
+        }
+
+        body {
+            margin: 0; padding: 0; background-color: var(--bg-color);
+            color: var(--text-main); font-family: var(--font-sans);
+            line-height: 1.8; letter-spacing: 0.05em;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; margin: 0; }
+        
+        /* リンクのデフォルト挙動を打ち消し、ポインターを表示 */
+        a { text-decoration: none; color: var(--text-main); cursor: pointer; transition: 0.3s; }
+        a:hover { opacity: 0.7; }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 80px 0; }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 0; background: rgba(249, 248, 244, 0.95);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+        }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-family: var(--font-serif); letter-spacing: 0.1em; }
+        nav ul { display: flex; gap: 25px; font-size: 14px; list-style: none; margin: 0; padding: 0; }
+        .btn-contact { background-color: var(--text-main); color: #fff; padding: 10px 20px; border-radius: 4px; font-size: 13px; }
+
+        /* --- View Switching System --- */
+        .view-section {
+            display: none; /* 初期状態は非表示 */
+            animation: fadeIn 0.5s ease-in-out;
+            min-height: 80vh; /* 最低限の高さを確保 */
+        }
+        .view-section.active {
+            display: block; /* activeクラスがついた時だけ表示 */
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Home Hero --- */
+        .hero {
+            height: 70vh; min-height: 500px; position: relative;
+            background-image: url('https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=2562&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hero::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.3); }
+        .hero-content {
+            position: relative; background: rgba(255,255,255,0.85); padding: 50px;
+            text-align: center; max-width: 500px; border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .hero h2 { font-size: 28px; line-height: 1.6; margin-bottom: 20px; }
+
+        /* --- Buttons --- */
+        .btn-main {
+            display: inline-block; border: 1px solid var(--text-main); padding: 10px 30px;
+            border-radius: 50px; font-size: 14px; transition: 0.3s; background: transparent; cursor: pointer;
+        }
+        .btn-main:hover { background: var(--text-main); color: #fff; }
+
+        .btn-shop {
+            display: block; width: 100%; background: var(--accent-color); color: #fff;
+            padding: 10px 0; font-size: 13px; border: none; cursor: pointer; text-align: center;
+        }
+        .btn-shop:hover { background: #cbb0b0; }
+
+        /* --- Service Cards --- */
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .service-card { 
+            background: #fff; border-radius: 8px; overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03); text-align: center; padding-bottom: 30px; 
+            cursor: pointer; transition: transform 0.3s;
+        }
+        .service-card:hover { transform: translateY(-5px); }
+        .service-img { width: 100%; height: 220px; object-fit: cover; }
+        .service-card h4 { margin: 25px 0 10px; font-size: 18px; }
+        .service-card p { padding: 0 20px; font-size: 14px; color: #666; margin-bottom: 20px; }
+
+        /* --- Page Headers --- */
+        .page-header {
+            background-color: var(--bg-color); padding: 60px 0; text-align: center; margin-bottom: 40px;
+        }
+        .page-header h2 { font-size: 28px; margin-bottom: 10px; }
+        .page-header p { font-size: 14px; color: #888; font-family: var(--font-serif); }
+
+        /* --- Shop Grid --- */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 30px; }
+        .product-item { background: #fff; border-radius: 8px; overflow: hidden; transition: 0.3s; }
+        .product-item:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; height: 200px; object-fit: cover; }
+        .product-info { padding: 15px; text-align: center; }
+        .product-price { display: block; color: var(--text-main); font-weight: bold; margin: 5px 0 10px; }
+
+        /* --- Calendar & Contact --- */
+        .calendar-wrapper { background: #fff; padding: 30px; border-radius: 8px; max-width: 800px; margin: 0 auto; }
+        .contact-form-wrapper { background: #fff; padding: 40px; border-radius: 8px; max-width: 700px; margin: 0 auto; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; }
+        .form-input, .form-textarea, .form-select {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px;
+            font-family: var(--font-sans); box-sizing: border-box; font-size: 16px;
+        }
+        .form-textarea { height: 150px; resize: vertical; }
+        .btn-submit {
+            background: var(--text-main); color: #fff; border: none; padding: 15px 40px;
+            font-size: 16px; border-radius: 4px; cursor: pointer; width: 100%;
+        }
+
+        /* --- Footer --- */
+        footer { background: var(--text-main); color: #fff; padding: 50px 0; text-align: center; }
+        footer a { color: #ddd; margin: 0 10px; font-size: 13px; }
+        .sns-links { margin-bottom: 20px; font-size: 20px; }
+
+        /* --- Placeholders --- */
+        .form-placeholder, .calendar-placeholder {
+            background: #f4f4f4; border: 2px dashed #ccc; padding: 40px; text-align: center; border-radius: 8px; color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .header-inner { flex-direction: column; gap: 15px; }
+            .hero h2 { font-size: 22px; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a onclick="navigateTo('home')" class="logo">Atelier Befeel</a>
+            <nav>
+                <ul>
+                    <li><a onclick="navigateTo('lesson')">Lesson</a></li>
+                    <li><a onclick="navigateTo('shop')">Online Shop</a></li>
+                    <li><a onclick="navigateTo('order')">Order</a></li>
+                    <li><a onclick="navigateTo('contact')">Contact</a></li>
+                </ul>
+            </nav>
+            <a onclick="navigateTo('contact')" class="btn-contact">ご予約・お問い合わせ</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================
+             1. HOME VIEW (トップページ)
+           ========================= -->
+        <div id="view-home" class="view-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>指先で紡ぐ、私だけの物語。<br>心満たす、カルトナージュの時間。</h2>
+                    <p>初心者から楽しめるハンドメイド教室＆キット<br>Atelier Befeel</p>
+                    <div style="margin-top:30px;">
+                        <button onclick="navigateTo('lesson')" class="btn-main">レッスンを見る</button>
+                        <!-- ここを修正: 外部遷移ではなく、サイト内の「Shop」ページへ移動するボタンに変更 -->
+                        <button onclick="navigateTo('shop')" class="btn-main" style="margin-left:10px; background:var(--text-main); color:#fff;">
+                            キットを探す
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="section-padding">
+                <div class="container">
+                    <div class="section-title">
+                        <h3>Service Menu</h3>
+                        <p>Atelier Befeelでできること</p>
+                    </div>
+                    <div class="service-grid">
+                        <div class="service-card" onclick="navigateTo('lesson')">
+                            <img src="https://images.unsplash.com/photo-1513118172236-00b7cc57e1fa?q=80&w=2690&auto=format&fit=crop" class="service-img">
+                            <h4>Lesson</h4>
+                            <p>「できた！」の喜びを分かち合う、アトリエレッスン。</p>
+                            <span class="btn-main" style="border:none; color:var(--text-main); font-size:13px;">詳しく見る ＞</span>
+                        </div>
+                        <div class="service-card" onclick="navigateTo('shop')">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=2562&auto=format&fit=crop" class="service-img">
+                            <h4>Online Shop</h4>
+                            <p>お家時間を彩る、動画付き手作りキット販売。</p>
+                            <span class="btn-main" style="border:none; color:var(--text-main); font-size:13px;">詳しく見る ＞</span>
+                        </div>
+                        <div class="service-card" onclick="navigateTo('order')">
+                            <img src="https://images.unsplash.com/photo-1605218427368-35b0b00c8276?q=80&w=2670&auto=format&fit=crop" class="service-img">
+                            <h4>Order Made</h4>
+                            <p>世界にひとつだけの箱をお仕立てします。</p>
+                            <span class="btn-main" style="border:none; color:var(--text-main); font-size:13px;">詳しく見る ＞</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================
+             2. SHOP VIEW (BASE連携用)
+           ========================= -->
+        <div id="view-shop" class="view-section">
+            <div class="page-header">
+                <div class="container">
+                    <h2>Online Shop</h2>
+                    <p>BASEショップの商品一覧</p>
+                </div>
+            </div>
+
+            <div class="container section-padding">
+                <p style="text-align:center; margin-bottom:40px;">
+                    ご購入は安全な決済が可能なBASE（ベイス）ショップにて承ります。<br>
+                    以下の商品をクリックすると、BASEの商品ページへ移動します。
+                </p>
+
+                <div class="product-grid">
+                    
+                    <!-- 商品 1 (実際のURLを反映済) -->
+                    <div class="product-item">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=400" class="product-img">
+                        <div class="product-info">
+                            <span>お家でレッスンBOX</span>
+                            <span class="product-price">¥5,500</span>
+                            <!-- ↓ いただいたURLに変更しました -->
+                            <a href="https://befeel.base.shop/items/130239717" target="_blank" rel="noopener noreferrer" class="btn-shop">
+                                BASEで購入する <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品 2 -->
+                    <div class="product-item">
+                        <img src="https://images.unsplash.com/photo-1595350916327-e435848c0817?q=80&w=400" class="product-img">
+                        <div class="product-info">
+                            <span>リバティ リボントレイ</span>
+                            <span class="product-price">¥3,200</span>
+                            <a href="https://befeel.base.shop/items/130239717" target="_blank" rel="noopener noreferrer" class="btn-shop">
+                                BASEで購入する <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品 3 -->
+                    <div class="product-item">
+                        <img src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?q=80&w=400" class="product-img">
+                        <div class="product-info">
+                            <span>ペンスタンドキット</span>
+                            <span class="product-price">¥2,800</span>
+                            <a href="https://befeel.base.shop/items/130239717" target="_blank" rel="noopener noreferrer" class="btn-shop">
+                                BASEで購入する <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品 4 -->
+                    <div class="product-item">
+                        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?q=80&w=400" class="product-img">
+                        <div class="product-info">
+                            <span>基本のお道具セット</span>
+                            <span class="product-price">¥4,000</span>
+                            <a href="https://befeel.base.shop/items/130239717" target="_blank" rel="noopener noreferrer" class="btn-shop">
+                                BASEで購入する <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="text-align:center; margin-top:50px;">
+                    <a href="https://befeel.base.shop/" target="_blank" rel="noopener noreferrer" class="btn-main">
+                        BASEショップのトップページへ <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================
+             3. LESSON VIEW
+           ========================= -->
+        <div id="view-lesson" class="view-section">
+            <div class="page-header">
+                <div class="container">
+                    <h2>Lesson Menu</h2>
+                    <p>アトリエレッスン</p>
+                </div>
+            </div>
+            <div class="container section-padding">
+                <div class="service-grid">
+                    <div class="service-card" style="cursor:default;">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=400" class="service-img">
+                        <h4>体験レッスン</h4>
+                        <p>¥3,500 / 2時間</p>
+                    </div>
+                    <div class="service-card" style="cursor:default;">
+                        <img src="https://images.unsplash.com/photo-1549488497-657157a419c8?q=80&w=400" class="service-img">
+                        <h4>ベーシックコース</h4>
+                        <p>¥4,500 / 回</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top:60px;">
+                    <h3 style="text-align:center; margin-bottom:20px;">レッスンスケジュール</h3>
+                    <!-- Google Calendar Placeholder -->
+                    <div class="calendar-placeholder">
+                        <p>【ここにGoogleカレンダーを埋め込みます】</p>
+                        <small>Googleカレンダー設定から「埋め込みコード」を取得し、HTMLに貼り付けてください。</small>
+                    </div>
+                    <div style="text-align:center; margin-top:30px;">
+                        <button onclick="navigateTo('contact')" class="btn-main">予約フォームへ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================
+             4. ORDER VIEW
+           ========================= -->
+        <div id="view-order" class="view-section">
+            <div class="page-header">
+                <div class="container">
+                    <h2>Order Made</h2>
+                    <p>オーダー制作</p>
+                </div>
+            </div>
+            <div class="container section-padding">
+                <div style="max-width:800px; margin:0 auto; text-align:center;">
+                    <img src="https://images.unsplash.com/photo-1605218427368-35b0b00c8276?q=80&w=800" style="width:100%; border-radius:8px; margin-bottom:30px;">
+                    <p>ご希望のサイズや布で、世界に一つの作品をお作りします。<br>詳細はフォームよりお問い合わせください。</p>
+                    <button onclick="navigateTo('contact')" class="btn-main" style="margin-top:20px;">オーダーの相談をする</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================
+             5. CONTACT VIEW
+           ========================= -->
+        <div id="view-contact" class="view-section">
+            <div class="page-header">
+                <div class="container">
+                    <h2>Contact</h2>
+                    <p>ご予約・お問い合わせ</p>
+                </div>
+            </div>
+            <div class="container section-padding">
+                <!-- Google Form Placeholder -->
+                <div class="form-placeholder">
+                    <p>【ここにGoogleフォームを埋め込みます】</p>
+                    <small>Googleフォームの「送信」ボタン＞「< >」アイコンから埋め込みコードを取得し、貼り付けてください。</small>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="sns-links">
+                <a href="https://www.instagram.com/atelierbefeel?igsh=Z2ZvNXJyaTRldmRx" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <div class="logo" style="margin-bottom: 20px;">Atelier Befeel</div>
+            <nav style="margin-bottom:30px;">
+                <a onclick="navigateTo('home')">Home</a>
+                <a onclick="navigateTo('lesson')">Lesson</a>
+                <!-- ここも修正: 外部サイトへ飛ばすのではなく、内部のShopビューへ -->
+                <a onclick="navigateTo('shop')">Online Shop</a>
+                <a onclick="navigateTo('contact')">Privacy Policy</a>
+                <a onclick="navigateTo('contact')">Contact</a>
+            </nav>
+            <p class="copyright">&copy; 2025 Atelier Befeel. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() { navigateTo('home'); };
+
+        function navigateTo(viewId) {
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => view.classList.remove('active'));
+            const targetView = document.getElementById('view-' + viewId);
+            if (targetView) targetView.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+
+
